@@ -9,6 +9,13 @@
 </h3>
 
 <p align="center">
+  <img
+    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=00BFBF&center=true&vCenter=true&width=650&lines=Where+software+meets+hardware;Real-time+systems+from+device+to+dashboard;Go+%E2%80%A2+React+%E2%80%A2+C%2FC%2B%2B+%E2%80%A2+Python"
+    alt="Where software meets hardware"
+  />
+</p>
+
+<p align="center">
   Building software that connects <b>web, mobile, backend, embedded systems, and hardware</b>.
 </p>
 
@@ -62,11 +69,11 @@ I enjoy working on problems where **software meets hardware**, especially when b
             <br>Go
         </td>
         <td align="center" width="96">
-            <img src="https://techstack-generator.vercel.app/python-icon.svg" alt="icon" width="65" height="65" />
+            <img src="https://skillicons.dev/icons?i=py" alt="Python" width="48" height="48" />
             <br>Python
         </td>
         <td align="center" width="96">
-            <img src="https://techstack-generator.vercel.app/cpp-icon.svg" alt="icon" width="65" height="65" />
+            <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="48" height="48" />
             <br>C++
         </td>
         <td align="center" width="96">
@@ -74,11 +81,11 @@ I enjoy working on problems where **software meets hardware**, especially when b
             <br>C
         </td>
         <td align="center" width="96">
-            <img src="https://techstack-generator.vercel.app/ts-icon.svg" alt="icon" width="65" height="65" />
+            <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="48" height="48" />
             <br>TypeScript
         </td>
        <td align="center" width="96">
-            <img src="https://techstack-generator.vercel.app/js-icon.svg" alt="icon" width="65" height="65" />
+            <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="48" height="48" />
             <br>JavaScript
         </td>
       <td align="center" width="96">
@@ -88,7 +95,7 @@ I enjoy working on problems where **software meets hardware**, especially when b
     </tr>
     <tr>
         <td align="center" width="96">
-            <img src="https://techstack-generator.vercel.app/react-icon.svg" alt="icon" width="65" height="65" />
+            <img src="https://skillicons.dev/icons?i=react" alt="React" width="48" height="48" />
             <br>React
         </td>
         <td align="center" width="96">
@@ -134,7 +141,8 @@ I enjoy working on problems where **software meets hardware**, especially when b
             <br>Mongodb
         </td>
       <td align="center" width="96">
-            <div style="display: flex; align-items: flex-start;"><img src="https://techstack-generator.vercel.app/restapi-icon.svg" alt="icon" width="65" height="65" /></div>
+            <img src="https://skillicons.dev/icons?i=postman" alt="REST API" width="48" height="48" />
+            <br>REST API
         </td>
         <td align="center" width="96">
             <img src="https://skillicons.dev/icons?i=linux" width="48" height="48" alt="linux" />
@@ -152,36 +160,49 @@ I enjoy working on problems where **software meets hardware**, especially when b
 
 ## 🚀 What I'm Working On
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
 ### 🛰️ C-UAS Command & Control
 
 Developing software platforms for **Counter-Unmanned Aircraft Systems (C-UAS)**, integrating multiple device types and real-time data streams.
 
-Working with technologies such as:
+<p>
+<img src="https://skillicons.dev/icons?i=go,react,nextjs,ts,postgres,sqlite" alt="Go, React, Next.js, TypeScript, PostgreSQL, SQLite" />
+</p>
 
-- Go / Echo
-- React / Next.js
-- TypeScript
-- SAPIENT Protocol
-- REST / gRPC
-- MQTT
-- SSE
-- SQLite / PostgreSQL
-- RF Sensors
-- EO Cameras
-- PTU
-- RF Jammers
+<p>
+<img src="https://img.shields.io/badge/Echo-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Echo" />
+<img src="https://img.shields.io/badge/SAPIENT-0e75b6?style=flat-square" alt="SAPIENT" />
+<img src="https://img.shields.io/badge/REST-0e75b6?style=flat-square" alt="REST" />
+<img src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square" alt="gRPC" />
+<img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" />
+<img src="https://img.shields.io/badge/SSE-0e75b6?style=flat-square" alt="SSE" />
+</p>
+
+</td>
+<td width="50%" valign="top">
 
 ### 🌱 AIoT & Embedded Systems
 
-Exploring the intersection of **embedded systems, IoT, automation and software platforms**, including projects built with:
+Exploring the intersection of **embedded systems, IoT, automation and software platforms**.
 
-- M5Stack
-- C / C++
-- Python
-- MQTT
-- Sensors & actuators
-- Computer vision
-- Cloud / backend services
+<p>
+<img src="https://skillicons.dev/icons?i=c,cpp,py,opencv" alt="C, C++, Python, OpenCV" />
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/M5Stack-e60012?style=flat-square" alt="M5Stack" />
+<img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" />
+<img src="https://img.shields.io/badge/Sensors%20%26%20Actuators-2e7d32?style=flat-square" alt="Sensors and actuators" />
+<img src="https://img.shields.io/badge/Computer%20Vision-5c3ee8?style=flat-square" alt="Computer vision" />
+<img src="https://img.shields.io/badge/Cloud%20%26%20Backend-0e75b6?style=flat-square" alt="Cloud and backend" />
+</p>
+
+</td>
+</tr>
+</table>
 
 ---
 
