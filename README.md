@@ -101,7 +101,7 @@ Exploring the intersection of **embedded systems, IoT, automation and software p
 </tr>
 </table>
 
-## 🧪 Personal Lab: [cv-playground](https://github.com/nguyentheloc-eithan/cv-playground)
+## 🧪 Personal Lab: [computer-vision-lab](https://github.com/nguyentheloc-eithan/cv-playground)
 
 Four products on top of four AI engines, in one repository. Each engine is its own service with a documented HTTP contract, so any app can use it.
 
