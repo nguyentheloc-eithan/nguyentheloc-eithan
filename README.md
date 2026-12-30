@@ -1,231 +1,134 @@
-<img src="./m2-2.png" width="100%" />
+<img src="./m2-2.png" width="100%" alt="Illustration of Nguyen The Loc at his desk" />
 
-<h1 align="center">
-  Hi 👋, I'm Nguyen The Loc (Eithan)
-</h1>
+# Nguyen The Loc (Eithan)
 
-<h3 align="center">
-  Software Engineer | Full-Stack • Embedded Systems • AIoT
-</h3>
+**Software Engineer: Full-Stack, Embedded Systems, AIoT**
 
-<p align="center">
-  <img
-    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=00BFBF&center=true&vCenter=true&width=650&lines=Where+software+meets+hardware;Real-time+systems+from+device+to+dashboard;Go+%E2%80%A2+React+%E2%80%A2+C%2FC%2B%2B+%E2%80%A2+Python"
-    alt="Where software meets hardware"
-  />
-</p>
+<img align="right" alt="Illustration of Nguyen The Loc working at a C-UAS console" width="400" src="./s2.png" />
 
-<p align="center">
-  Building software that connects <b>web, mobile, backend, embedded systems, and hardware</b>.
-</p>
+I build systems that run from the device to the dashboard: embedded hardware, the backend services behind it, and the web and mobile apps people use to operate it.
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/loc-nguyen-the-87a98120b/" target="_blank">
-    <img
-      src="https://img.shields.io/badge/LinkedIn-Nguyen%20The%20Loc-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"
-      alt="LinkedIn"
-    />
-  </a>
-  <!-- <img
-    src="https://komarev.com/ghpvc/?username=nguyentheloc-eithan&label=Profile%20Views&color=0e75b6&style=for-the-badge"
-    alt="Profile Views"
-  /> -->
-</p>
+My work covers:
 
-<img align="right" alt="coding" width="400" src="./s2.png" />
+- Command and control (C2) platforms for counter-drone defense
+- Distributed and multi-tenant backends
+- Web and mobile applications
+- IoT, RF and hardware integration
+- Computer vision and AIoT
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=nguyentheloc-310101&label=Profile%20views&color=0e75b6&style=flat" alt="nguyentheloc-310101" /> </p>
-
-I'm a **Full-Stack Engineer** with a strong interest in building systems across the entire technology stack — from **embedded devices and hardware interfaces to backend services and modern web applications**.
-
-My experience spans:
-
-- 🌐 Full-Stack Web & Mobile Development
-- ⚙️ Backend & Distributed Services
-- 🔌 Embedded Systems & Hardware Integration
-- 📡 IoT, RF & Real-Time Systems
-- 🛰️ Command & Control (C2) platforms
-- 🛡️ C-UAS / Defense Technology Software
-- 🤖 AIoT & Computer Vision
-- 🗄️ Database & Multi-Tenant Systems
-
-I enjoy working on problems where **software meets hardware**, especially when building systems that need to communicate with real-world devices.
+[LinkedIn](https://www.linkedin.com/in/loc-nguyen-the-87a98120b/)
 
 <br clear="all" />
 
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
+## Current Work
 
-## 🚀 What I'm Working On
+**C-UAS Command and Control**<br />
+Software platforms for Counter-Unmanned Aircraft Systems, integrating multiple device types and real-time data streams.<br />
+<sub>Go (Echo), React, Next.js, TypeScript, PostgreSQL, SQLite, SAPIENT, gRPC, MQTT, REST, SSE</sub>
+
+**AIoT and Embedded Systems**<br />
+Sensors, actuators and computer vision, connected to cloud and backend services.<br />
+<sub>C, C++, Python, OpenCV, M5Stack, MQTT</sub>
+
+## Measured Results
+
+From my computer vision lab, [cv-playground](https://github.com/nguyentheloc-eithan/cv-playground). Each result links to how it was measured, including what does not work yet.
+
+| Result | How |
+| --- | --- |
+| **7x faster drone detection**<br />About 315 ms to 41-46 ms per full-HD image | Moved the C++ service from CPU to the Apple GPU and Neural Engine. Times include HTTP and JPEG decoding. [Benchmark](https://github.com/nguyentheloc-eithan/cv-playground/blob/main/cores/object-detection/models/benchmarks/README.md) |
+| **45% fewer false positives in the iPhone model**<br />31 to 17, with the same recall | Compared four Core ML exports by input size and precision, scored on a Mac with a 514-frame test set. [Benchmark](https://github.com/nguyentheloc-eithan/cv-playground/blob/main/cores/object-detection/models/benchmarks/README.md) |
+| **12 of 13 staged falls caught**<br />3 false alarms in 19 daily activities | Tuned the fall rule on half of a public dataset, then scored it once on clips kept aside. [Evaluation](https://github.com/nguyentheloc-eithan/cv-playground/blob/main/docs/content/pond-guard/training-and-evaluation.md) |
+| **0 invented values**<br />across 23 device documents | Tested the rule-based document reader against hand-written answers, and against a local LLM. [Comparison](https://github.com/nguyentheloc-eithan/cv-playground/blob/main/docs/content/device-hub/model-comparison.md) |
+
+## Architecture
+
+Four products share four AI engines. Each engine is its own service with a documented HTTP contract, so a model can be replaced without changing the product.
+
+```mermaid
+flowchart LR
+    UAV["<b>UAV Defense</b><br/>web console"]
+    IOS["<b>UAV Defense for iPhone</b><br/>Swift, fully on the device"]
+    POND["<b>Pond Guard</b><br/>web and Flutter app"]
+    SOL["<b>Solavis</b><br/>web and Flutter app"]
+    HUB["<b>Device Hub</b><br/>web"]
+
+    OD["<b>Object detection</b><br/>C++, ONNX Runtime"]
+    PE["<b>Pose estimation</b><br/>Python, YOLO26"]
+    FR["<b>Face recognition</b><br/>Python, OpenCV"]
+    DA["<b>Document analysis</b><br/>Python, optional local LLM"]
+
+    IOS -. "Core ML export" .- OD
+    UAV -- HTTP --> OD
+    POND -- HTTP --> OD
+    POND -- HTTP --> PE
+    SOL -- HTTP --> FR
+    HUB -- HTTP --> DA
+```
+
+Engine source: [object detection](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/object-detection), [pose estimation](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/pose-estimation), [face recognition](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/face-recognition), [document analysis](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/document-analysis). The repository has more than 350 automated tests in Python, C++, Swift and Dart.
+
+## Selected Projects
+
+### [UAV Defense](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/uav-defense)
+
+Detects drones in images and video, and tells them apart from birds, airplanes and helicopters.
+
+- Benchmarked five pretrained detectors and chose the strongest on small, distant drones
+- Runs two models on every iPhone camera frame, with no server, so video never leaves the phone
+- Confirms a drone over several frames before it raises the alarm
+
+<sub>C++, Swift, Python, CMake, YOLO26, ONNX Runtime, Core ML | Status: early development</sub>
+
+### [Solavis](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/solavis)
+
+A gate camera and face register, designed from the solar-powered enclosure to the cloud backend, web and mobile apps.
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-### 🛰️ C-UAS Command & Control
-
-Developing software platforms for **Counter-Unmanned Aircraft Systems (C-UAS)**, integrating multiple device types and real-time data streams.
-
-<p>
-<img src="https://skillicons.dev/icons?i=go,react,nextjs,ts,postgres,sqlite" alt="Go, React, Next.js, TypeScript, PostgreSQL, SQLite" />
-</p>
-
-<p>
-<img src="https://img.shields.io/badge/Echo-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Echo" />
-<img src="https://img.shields.io/badge/SAPIENT-0e75b6?style=flat-square" alt="SAPIENT" />
-<img src="https://img.shields.io/badge/REST-0e75b6?style=flat-square" alt="REST" />
-<img src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square" alt="gRPC" />
-<img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" />
-<img src="https://img.shields.io/badge/SSE-0e75b6?style=flat-square" alt="SSE" />
-</p>
-
-</td>
-<td width="50%" valign="top">
-
-### 🌱 AIoT & Embedded Systems
-
-Exploring the intersection of **embedded systems, IoT, automation and software platforms**.
-
-<p>
-<img src="https://skillicons.dev/icons?i=c,cpp,py,opencv" alt="C, C++, Python, OpenCV" />
-</p>
-
-<p>
-<img src="https://img.shields.io/badge/M5Stack-e60012?style=flat-square" alt="M5Stack" />
-<img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" />
-<img src="https://img.shields.io/badge/Sensors%20%26%20Actuators-2e7d32?style=flat-square" alt="Sensors and actuators" />
-<img src="https://img.shields.io/badge/Computer%20Vision-5c3ee8?style=flat-square" alt="Computer vision" />
-<img src="https://img.shields.io/badge/Cloud%20%26%20Backend-0e75b6?style=flat-square" alt="Cloud and backend" />
-</p>
-
-</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/nguyentheloc-eithan/cv-playground/main/apps/solavis/project-info-porfolio/assets/3d/3d-exploded.png" alt="Exploded design render of the Solavis solar gate camera" /></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/nguyentheloc-eithan/cv-playground/main/apps/solavis/project-info-porfolio/assets/customer-app/06-reports-light.png" alt="Solavis web app, visitor reports with demo data" /></td>
+</tr>
+<tr>
+<td align="center"><sub>Camera design render, generated from code</sub></td>
+<td align="center"><sub>Web app with demo data</sub></td>
 </tr>
 </table>
 
-## 🧪 Personal Lab: [computer-vision-lab](https://github.com/nguyentheloc-eithan/cv-playground)
+- Multi-tenant backend with role-based access and a tamper-evident security log
+- Detects when a camera is tilted, turned or covered, then locks it and alerts the owner
+- Sends uncertain face matches to a person, and permanently deletes face data on request
 
-Four products on top of four AI engines, in one repository. Each engine is its own service with a documented HTTP contract, so any app can use it.
+<sub>Python, FastAPI, Flutter, Docker, SQLite | Status: software MVP tested with a simulated camera, hardware designed but not built</sub>
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### [Pond Guard](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/pond-guard)
 
-### 🛡️ UAV Defense
-
-<img src="https://img.shields.io/badge/Early%20development-orange?style=flat-square" alt="Early development" />
-
-Finds **drones in images and video**, with a web console and a native iPhone app.
-
-- C++ detection service behind a swappable engine
-- iPhone app detects **fully on the device**: no server, and video never leaves the phone
-- Tells drones from birds, airplanes and helicopters
-
-<p><img src="https://skillicons.dev/icons?i=cpp,swift,cmake,py" height="36" alt="cpp, swift, cmake, py" /></p>
-<p>
-<img src="https://img.shields.io/badge/YOLO26-0e75b6?style=flat-square" alt="YOLO26" />
-<img src="https://img.shields.io/badge/ONNX%20Runtime-005CED?style=flat-square&logo=onnx&logoColor=white" alt="ONNX Runtime" />
-<img src="https://img.shields.io/badge/Core%20ML-111111?style=flat-square&logo=apple&logoColor=white" alt="Core ML" />
-</p>
-
-<a href="https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/uav-defense"><b>View project →</b></a>
-
-</td>
-<td width="50%" valign="top">
-
-### 🐟 Pond Guard
-
-<img src="https://img.shields.io/badge/First%20version-2e7d32?style=flat-square" alt="First version" />
-
-One ordinary IP camera that **calls for help** when a person falls, or anything drops into a garden pond.
+A garden pond safety monitor designed for one ordinary IP camera. It raises an alarm when a person falls, or when anything drops into the water.
 
 - Combines body pose, water segmentation, object detection and motion rules
-- Alarms on the web, in the app and on Telegram
+- Sends alarms to the web, the app and Telegram
 - Runs inside the home network
 
-<p><img src="https://skillicons.dev/icons?i=py,flask,flutter,opencv" height="36" alt="py, flask, flutter, opencv" /></p>
-<p>
-<img src="https://img.shields.io/badge/Pose%20estimation-0e75b6?style=flat-square" alt="Pose estimation" />
-<img src="https://img.shields.io/badge/Segmentation-0e75b6?style=flat-square" alt="Segmentation" />
-<img src="https://img.shields.io/badge/RTSP-0e75b6?style=flat-square" alt="RTSP" />
-</p>
+<sub>Python, Flask, Flutter, OpenCV, RTSP | Status: first version, running on uploaded video</sub>
 
-<a href="https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/pond-guard"><b>View project →</b></a>
+### [Device Hub](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/device-hub)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+Reads a datasheet, register map or API spec, then reports how well the device can be integrated, what is missing and what to do next.
 
-### ☀️ Solavis
+- Links every fact to the page it came from
+- Suggests which driver to write first, and automations across devices
+- Keeps documents on the computer
 
-<img src="https://img.shields.io/badge/MVP-2e7d32?style=flat-square" alt="MVP" />
+<sub>Python, Flask, JavaScript, Modbus, MQTT, OpenAPI, W3C WoT | Status: first version, reads documents only</sub>
 
-**Gate camera and face register**, from the camera enclosure to the backend, web and mobile apps.
+## Technical Skills
 
-- Guided registration with live quality hints
-- Authorized, uncertain or unknown: borderline matches go to a person
-- Audit log, and real deletion of face data
-
-<p><img src="https://skillicons.dev/icons?i=py,flutter,docker,sqlite" height="36" alt="py, flutter, docker, sqlite" /></p>
-<p>
-<img src="https://img.shields.io/badge/Face%20recognition-0e75b6?style=flat-square" alt="Face recognition" />
-<img src="https://img.shields.io/badge/IP%20cameras-0e75b6?style=flat-square" alt="IP cameras" />
-<img src="https://img.shields.io/badge/3D%20enclosure-5c3ee8?style=flat-square" alt="3D enclosure" />
-</p>
-
-<a href="https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/solavis"><b>View project →</b></a>
-
-</td>
-<td width="50%" valign="top">
-
-### 🔌 Device Hub
-
-<img src="https://img.shields.io/badge/First%20version-2e7d32?style=flat-square" alt="First version" />
-
-Upload a datasheet, register map or API spec. Get **how well the device can be integrated, what is missing, and a plan**.
-
-- Every fact links to the page it came from
-- Suggests next steps, driver priorities and automations
-- Documents stay on the computer, with an optional local LLM
-
-<p><img src="https://skillicons.dev/icons?i=py,flask,js,html" height="36" alt="py, flask, js, html" /></p>
-<p>
-<img src="https://img.shields.io/badge/Modbus-0e75b6?style=flat-square" alt="Modbus" />
-<img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" />
-<img src="https://img.shields.io/badge/OpenAPI-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white" alt="OpenAPI" />
-<img src="https://img.shields.io/badge/W3C%20WoT-0e75b6?style=flat-square" alt="W3C WoT" />
-</p>
-
-<a href="https://github.com/nguyentheloc-eithan/cv-playground/tree/main/apps/device-hub"><b>View project →</b></a>
-
-</td>
-</tr>
-</table>
-
-### 🧠 How it fits together
-
-| Engine | Job | Built with | Powers |
-| --- | --- | --- | --- |
-| [Face recognition](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/face-recognition) | Find faces, turn them into vectors, compare | Python, OpenCV | ☀️ Solavis |
-| [Object detection](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/object-detection) | Drones and everyday objects | C++, ONNX Runtime, YOLO26 | 🛡️ UAV Defense, 🐟 Pond Guard |
-| [Pose estimation](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/pose-estimation) | 17 body points, open water, fish | Python, YOLO26 | 🐟 Pond Guard |
-| [Document analysis](https://github.com/nguyentheloc-eithan/cv-playground/tree/main/cores/document-analysis) | Datasheets and API specs into structured data | Python, optional local LLM | 🔌 Device Hub |
-
-## 💻 Main Skills
-
-<table>
-<tr><td><b>Languages</b></td><td><img src="https://skillicons.dev/icons?i=go,py,cpp,c,ts,js,dart,swift" height="44" alt="Go, Python, C++, C, TypeScript, JavaScript, Dart, Swift" /></td></tr>
-<tr><td><b>Web and mobile</b></td><td><img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,flutter,electron" height="44" alt="React, Next.js, Tailwind, Flutter, Electron" /></td></tr>
-<tr><td><b>Backend and data</b></td><td><img src="https://skillicons.dev/icons?i=nodejs,postgres,sqlite,supabase,mongodb" height="44" alt="Node.js, PostgreSQL, SQLite, Supabase, MongoDB" /></td></tr>
-<tr><td><b>AI and vision</b></td><td><img src="https://skillicons.dev/icons?i=opencv,tensorflow" height="44" alt="OpenCV, TensorFlow" /></td></tr>
-<tr><td><b>Tools</b></td><td><img src="https://skillicons.dev/icons?i=linux,docker,postman" height="44" alt="Linux, Docker, Postman" /></td></tr>
-</table>
-
----
-
-<!-- <div align="center">
-  <img
-    src="https://streak-stats.demolab.com/?user=nguyentheloc-eithan&theme=black-ice&hide_border=true&stroke=0000&background=0D1117&ring=00bfbf&fire=00bfbf&currStreakLabel=00bfbf"
-    alt="GitHub Streak Stats"
-  />
-
-</div> -->
+| Area | Technologies |
+| --- | --- |
+| Languages | Go, Python, C++, C, TypeScript, JavaScript, Dart, Swift |
+| Web and mobile | React, Next.js, Tailwind CSS, Flutter, Electron |
+| Backend and data | Node.js, Echo, FastAPI, Flask, PostgreSQL, SQLite, MongoDB, Supabase |
+| Embedded | M5Stack, sensors and actuators |
+| Protocols | SAPIENT, gRPC, MQTT, REST, SSE, RTSP |
+| AI and vision | OpenCV, TensorFlow, ONNX Runtime, Core ML, YOLO26 |
+| Tools | Linux, Docker, CMake, Postman |
