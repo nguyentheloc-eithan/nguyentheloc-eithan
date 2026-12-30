@@ -2,7 +2,7 @@
 
 # Nguyen The Loc (Eithan)
 
-**Software Engineer: Full-Stack, Embedded Systems, AIoT**
+**Happy Engineer: Full-Stack, Embedded Systems, AIoT**
 
 <img align="right" alt="Illustration of Nguyen The Loc working at a C-UAS console" width="400" src="./s2.png" />
 
